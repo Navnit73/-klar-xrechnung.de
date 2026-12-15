@@ -84,7 +84,7 @@ The repo is also set up for [vinext](https://developers.cloudflare.com/workers/f
 `next build` keep working unchanged.
 
 - Config: `vite.config.ts` (vinext + static-assets cache adapter, prerender all routes) and
-  `cloudflare.config.ts` (Worker name `klar-rechnung`). Vitest uses its own empty
+  `cloudflare.config.ts` (Worker name `klar-xrechnung-de`, must match the Worker connected in the Cloudflare dashboard). Vitest uses its own empty
   `vitest.config.ts` so it does not load the Worker plugins.
 - All pages are prerendered at build time and served as static assets, so they use no
   Worker CPU (the free plan allows 10 ms CPU per request). Only `/api/ust-id` and
@@ -93,7 +93,10 @@ The repo is also set up for [vinext](https://developers.cloudflare.com/workers/f
   (gitignored). `prebuild`, `prebuild:vinext` and `deploy:vinext` run it automatically.
 - Commands: `npm run dev:vinext`, `npm run build:vinext`, `npm run start:vinext` (local
   workerd preview), `npm run deploy:vinext` (needs `npx wrangler login` once). Deploys to
-  `klar-rechnung.<subdomain>.workers.dev`; attach a custom domain in the Cloudflare dashboard.
+  `klar-xrechnung-de.<subdomain>.workers.dev`; attach a custom domain in the Cloudflare dashboard.
+- Cloudflare dashboard (Workers Builds): leave the build command empty and set the deploy
+  command to `npm run deploy:vinext`. The default `npx wrangler deploy` finds no wrangler
+  config, auto-migrates to OpenNext and fails with a `WORKER_SELF_REFERENCE` binding error.
 - Both `next build` and `vite build` write `.next/types/`. If `npm run typecheck` fails on
   `.next/types/validator.ts` after switching builds, delete `.next/types` and rerun.
 - The `/api/ust-id` rate limit is per Worker isolate (best effort). It keys on

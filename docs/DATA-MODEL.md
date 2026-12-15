@@ -224,10 +224,14 @@ File: `src/lib/invoice/validate.ts`; entry point `validateInvoiceXml(rawXml, { t
 
 Targets:
 
-- `xrechnung`: requires UBL + the exact XRechnung 3.0.2 customization ID and XRechnung-specific
-  rules (BR-DE contact/endpoints/BR-DE-15 etc.). A ZUGFeRD/EN 16931 document fails profile
-  check (`BT-24`).
-- `zugferd`: requires CII + ZUGFeRD/Factur-X profile; UBL and XRechnung fail profile check.
+- `xrechnung`: requires the exact XRechnung 3.0.2 customization ID and XRechnung-specific
+  rules (BR-DE contact/endpoints/BR-DE-15 etc.). The product's generator and samples are
+  UBL 2.1; a CII file is only accepted if it satisfies the same XRechnung rules, including
+  the business-process identifier. A ZUGFeRD/EN 16931 document fails profile check (`BT-24`).
+- `zugferd`: targets ZUGFeRD/Factur-X (normally CII) with a ZUGFeRD/Factur-X profile.
+  Normal UBL/XRechnung inputs fail the profile check. Known edge case: profile detection is
+  ID-based, so a synthetic UBL document carrying a Factur-X/ZUGFeRD profile ID can slip
+  through BT-24; see TECH-12 in BUGS.md.
 - `auto`: detects any supported UBL/CII invoice; shows a warning for unknown profile IDs
   rather than target-specific hard failure.
 - The validator never calls the network and does not use XSD, Schematron or a PDF/A validator.

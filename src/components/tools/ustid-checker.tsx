@@ -91,6 +91,7 @@ export function UstIdChecker() {
             className="btn btn-primary"
             onClick={() => void checkVies()}
             disabled={!canCheckVies || viesLoading}
+            aria-busy={viesLoading}
           >
             <Icon name="ShieldCheck" size={16} />
             {viesLoading ? "VIES wird abgefragt …" : "Jetzt bei VIES prüfen"}

@@ -1,8 +1,11 @@
 import type { ToolDefinition } from "../tool-types";
+import { SOURCES } from "../sources";
 
 export const RECHNUNG_TOOLS: ToolDefinition[] = [
   {
     slug: "mehrwertsteuer-rechner",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg12, SOURCES.ustg14],
     name: "Mehrwertsteuer-Rechner",
     category: "rechnung",
     icon: "Calculator",
@@ -71,6 +74,8 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "netto-brutto-rechner",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg12, SOURCES.ustg14],
     name: "Netto-Brutto-Rechner",
     category: "rechnung",
     icon: "Percent",
@@ -134,6 +139,8 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "kleinunternehmer-rechnung-generator",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg19, SOURCES.ustdv34a, SOURCES.ustg14],
     name: "Kleinunternehmer-Rechnung",
     category: "rechnung",
     icon: "ReceiptText",
@@ -160,7 +167,7 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
       {
         title: "Kleinunternehmer und E-Rechnung",
         paragraphs: [
-          "Die E-Rechnungspflicht gilt grundsätzlich auch für Kleinunternehmer im B2B-Bereich. Empfangen müssen sie E-Rechnungen seit 2025. Beim Ausstellen gelten die Übergangsregeln: Unternehmen mit mehr als 800.000 € Vorjahresumsatz müssen ab 2027 E-Rechnungen ausstellen, die übrigen ab 2028. Für B2G-Rechnungen ist die XRechnung erforderlich.",
+          "Auch Kleinunternehmer müssen E-Rechnungen seit 2025 empfangen können. Vom Ausstellen sind sie nach § 34a UStDV ausgenommen und dürfen weiterhin Papier- oder PDF-Rechnungen schreiben. Eine E-Rechnung ist freiwillig möglich. Für Rechnungen an Behörden ist die XRechnung in der Regel trotzdem erforderlich.",
           "XRechnung verlangt zusätzliche Felder. Ohne USt-IdNr. kann die XRechnung nur erstellt werden, wenn eine Verkäufer-ID oder eine Register-ID (z. B. Handelsregisternummer) vorhanden ist. Prüfen Sie Ihre Angaben vor dem Export.",
         ],
       },
@@ -180,7 +187,7 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
       {
         question: "Muss ich als Kleinunternehmer E-Rechnungen ausstellen?",
         answer:
-          "Für Umsätze zwischen Unternehmen grundsätzlich ja, wobei die Übergangsfristen bis 2027/2028 laufen. Für B2G ist die XRechnung oft schon jetzt erforderlich. E-Rechnungen empfangen müssen Sie seit 2025.",
+          "Nein, nach § 34a UStDV sind Kleinunternehmer von der Pflicht zur Ausstellung ausgenommen. Sie dürfen E-Rechnungen aber freiwillig ausstellen. Empfangen müssen Sie E-Rechnungen seit 2025, und für Rechnungen an Behörden ist die XRechnung oft erforderlich.",
       },
       {
         question: "Darf ich Umsatzsteuer ausweisen?",
@@ -204,6 +211,8 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "kleinunternehmer-grenze-rechner",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg19, SOURCES.ustdv34a],
     name: "Kleinunternehmer-Grenze",
     category: "rechnung",
     icon: "Gauge",
@@ -268,6 +277,8 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "skonto-rechner",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg17],
     name: "Skonto-Rechner",
     category: "rechnung",
     icon: "PiggyBank",
@@ -331,10 +342,12 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "mahngebuehren-rechner",
+    updated: "2026-12-15",
+    sources: [SOURCES.bgb286, SOURCES.bgb288, SOURCES.bundesbankBasiszins],
     name: "Mahngebühren-Rechner",
     category: "rechnung",
     icon: "Timer",
-    title: "Mahngebühren-Rechner – Verzugszinsen berechnen",
+    title: "Mahngebühren & Verzugszinsen berechnen",
     description:
       "Verzugszinsen und 40-€-Pauschale für offene Rechnungen berechnen. Für Verbraucher und Unternehmen mit aktuellem Basiszinssatz.",
     h1: "Mahngebühren-Rechner",
@@ -398,6 +411,8 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "stundensatz-rechner",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg12, SOURCES.ustg19],
     name: "Stundensatz-Rechner",
     category: "rechnung",
     icon: "HandCoins",
@@ -459,6 +474,8 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "rechnungsfristen-rechner",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg14, SOURCES.bgb286],
     name: "Rechnungsfristen-Rechner",
     category: "rechnung",
     icon: "Clock3",
@@ -522,6 +539,8 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "rechnungsnummer-generator",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg14],
     name: "Rechnungsnummer Generator",
     category: "rechnung",
     icon: "Hash",
@@ -585,6 +604,8 @@ export const RECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "rechnung-erstellen",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg14, SOURCES.ustdv33, SOURCES.ustg19],
     name: "Rechnung online erstellen",
     category: "rechnung",
     icon: "FilePenLine",

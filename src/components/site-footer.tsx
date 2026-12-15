@@ -65,6 +65,8 @@ export function SiteFooter() {
             © {SITE.copyrightYear} {SITE.name}. Stand der Tools: {SITE.lastUpdated}.
           </span>
           <div className="footer-bottom-links">
+            <Link href="/ueber-uns">Über uns</Link>
+            <Link href="/ratgeber">Ratgeber</Link>
             <Link href="/impressum">Impressum</Link>
             <Link href="/datenschutz">Datenschutz</Link>
             <Link href="/nutzungsbedingungen">Nutzungsbedingungen</Link>

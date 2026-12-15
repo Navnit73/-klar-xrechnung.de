@@ -1,8 +1,11 @@
 import type { ToolDefinition } from "../tool-types";
+import { SOURCES } from "../sources";
 
 export const XRECHNUNG_TOOLS: ToolDefinition[] = [
   {
     slug: "xrechnung-generator",
+    updated: "2026-12-15",
+    sources: [SOURCES.kositXrechnung, SOURCES.kositVersions, SOURCES.ustg14],
     name: "XRechnung Generator",
     category: "xrechnung",
     icon: "FileCode2",
@@ -80,6 +83,8 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "xrechnung-validator",
+    updated: "2026-12-15",
+    sources: [SOURCES.kositXrechnung, SOURCES.kositValidator, SOURCES.ustg14],
     name: "XRechnung Validator",
     category: "xrechnung",
     icon: "ShieldCheck",
@@ -157,6 +162,8 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "xrechnung-viewer",
+    updated: "2026-12-15",
+    sources: [SOURCES.kositXrechnung, SOURCES.ustg14b],
     name: "XRechnung Viewer",
     category: "xrechnung",
     icon: "Eye",
@@ -228,6 +235,8 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "xrechnung-in-pdf-umwandeln",
+    updated: "2026-12-15",
+    sources: [SOURCES.kositXrechnung, SOURCES.ustg14b],
     name: "XRechnung in PDF umwandeln",
     category: "xrechnung",
     icon: "FileDown",
@@ -298,6 +307,8 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "xrechnung-pruefen",
+    updated: "2026-12-15",
+    sources: [SOURCES.kositValidator, SOURCES.kositXrechnung, SOURCES.ustg14],
     name: "XRechnung prüfen",
     category: "xrechnung",
     icon: "ClipboardCheck",
@@ -365,6 +376,8 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "xrechnung-lesen",
+    updated: "2026-12-15",
+    sources: [SOURCES.kositXrechnung, SOURCES.ustg14],
     name: "XRechnung lesen",
     category: "xrechnung",
     icon: "BookOpen",
@@ -427,6 +440,8 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "xrechnung-beispiel",
+    updated: "2026-12-15",
+    sources: [SOURCES.kositXrechnung, SOURCES.kositVersions],
     name: "XRechnung Beispiel",
     category: "xrechnung",
     icon: "FileText",
@@ -492,10 +507,12 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "db-xrechnung-generator",
+    updated: "2026-12-15",
+    sources: [SOURCES.kositXrechnung, SOURCES.ustg14],
     name: "DB XRechnung Generator",
     category: "xrechnung",
     icon: "TrainFront",
-    title: "DB XRechnung Generator – Rechnung für die Bahn",
+    title: "DB XRechnung Generator – Bahn-Rechnung",
     description:
       "XRechnung für die Deutsche Bahn erstellen – mit der Leitweg-ID DB992-90009-96, Pflichtfeldprüfung und XML-Download. Unabhängiges Tool.",
     h1: "DB XRechnung Generator",

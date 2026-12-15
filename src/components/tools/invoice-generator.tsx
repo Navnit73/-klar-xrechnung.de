@@ -1149,6 +1149,7 @@ export function InvoiceGenerator({
                   className={`btn ${button.primary ? "btn-primary" : "btn-secondary"} btn-sm`}
                   onClick={() => void generate(button.kind)}
                   disabled={busy !== null}
+                  aria-busy={busy === button.kind}
                 >
                   <Icon name={button.icon} size={15} />
                   {busy === button.kind ? "Wird erstellt …" : button.label}
@@ -1299,6 +1300,7 @@ export function InvoiceGenerator({
               className="btn btn-primary"
               onClick={() => void generate(button.kind)}
               disabled={busy !== null}
+                  aria-busy={busy === button.kind}
             >
               <Icon name={button.icon} size={16} />
               {busy === button.kind ? "Wird erstellt …" : button.label}

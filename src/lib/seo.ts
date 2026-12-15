@@ -8,8 +8,11 @@ export function pageMetadata(input: {
   path: string;
   type?: "website" | "article";
   robots?: Metadata["robots"];
+  /** Social preview image path; defaults to the shared site image. */
+  image?: string;
 }): Metadata {
   const url = absoluteUrl(input.path);
+  const image = absoluteUrl(input.image ?? "/og-image.png");
   return {
     title: input.title,
     description: input.description,
@@ -21,20 +24,13 @@ export function pageMetadata(input: {
       siteName: SITE.name,
       title: input.title,
       description: input.description,
-      images: [
-        {
-          url: absoluteUrl("/og-image.png"),
-          width: 1200,
-          height: 630,
-          alt: "KlarRechnung – E-Rechnung Tools für Deutschland",
-        },
-      ],
+      images: [{ url: image, width: 1200, height: 630, alt: input.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: input.title,
       description: input.description,
-      images: [absoluteUrl("/og-image.png")],
+      images: [image],
     },
     robots: input.robots,
   };
@@ -98,7 +94,7 @@ export function organizationSchema() {
     "@type": "Organization",
     name: SITE.name,
     url: SITE.url,
-    logo: absoluteUrl("/icon.svg"),
+    logo: absoluteUrl("/brand/logo-mark-512.png"),
     description: SITE.description,
     email: SITE.contactEmail,
   };
@@ -116,3 +112,28 @@ export function websiteSchema() {
   };
 }
 
+
+export function articleSchema(input: {
+  headline: string;
+  description: string;
+  path: string;
+  image: string;
+  dateModified: string;
+  citations: string[];
+}) {
+  const publisher = { "@type": "Organization", name: SITE.name, url: SITE.url };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.headline,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    mainEntityOfPage: absoluteUrl(input.path),
+    image: absoluteUrl(input.image),
+    inLanguage: "de-DE",
+    dateModified: input.dateModified,
+    author: publisher,
+    publisher,
+    citation: input.citations,
+  };
+}

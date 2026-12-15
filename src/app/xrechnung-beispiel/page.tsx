@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/xrechnung-beispiel",
+  image: "/og/xrechnung-beispiel",
 });
 
 export default function Page() {

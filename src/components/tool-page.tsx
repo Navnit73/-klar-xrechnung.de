@@ -6,7 +6,9 @@ import { JsonLd } from "./json-ld";
 import type { ToolDefinition } from "@/lib/tool-types";
 import { getCategory } from "@/lib/tool-categories";
 import { getRelatedTools } from "@/lib/tools";
-import { SITE, absoluteUrl } from "@/lib/site";
+import { GUIDES } from "@/lib/guides";
+import { SITE, absoluteUrl, formatGermanDate } from "@/lib/site";
+import { SourcesCard } from "./sources-card";
 import {
   breadcrumbSchema,
   faqPageSchema,
@@ -22,6 +24,7 @@ export function ToolPage({
 }) {
   const category = getCategory(tool.category);
   const related = getRelatedTools(tool);
+  const guides = GUIDES.filter((guide) => guide.tools.includes(tool.slug));
   const breadcrumbItems = [
     { name: "Start", path: "/" },
     { name: "Alle Tools", path: "/tools" },
@@ -38,7 +41,8 @@ export function ToolPage({
       url: absoluteUrl(`/${tool.slug}`),
       description: tool.description,
       inLanguage: "de-DE",
-      dateModified: "2026-12-15",
+      dateModified: tool.updated,
+      citation: tool.sources.map((source) => source.url),
       isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
     },
   ];
@@ -66,7 +70,7 @@ export function ToolPage({
                 <Icon name="Check" size={15} /> Datensparsam
               </span>
               <span className="trust-item">
-                <Icon name="Check" size={15} /> Stand {SITE.lastUpdated}
+                <Icon name="Check" size={15} /> Stand {formatGermanDate(tool.updated)}
               </span>
             </div>
           </div>
@@ -135,6 +139,20 @@ export function ToolPage({
                     ))}
                   </div>
                 </div>
+                {guides.length > 0 ? (
+                  <div className="side-card">
+                    <h2>Ratgeber</h2>
+                    <div className="side-links">
+                      {guides.map((guide) => (
+                        <Link className="side-link" key={guide.slug} href={`/ratgeber/${guide.slug}`}>
+                          <Icon name="BookOpen" size={14} />
+                          {guide.h1}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+                <SourcesCard sources={tool.sources} />
                 <div className="side-card side-card-soft">
                   <h2>Hinweis</h2>
                   <p>

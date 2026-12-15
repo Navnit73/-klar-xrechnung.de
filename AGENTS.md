@@ -62,10 +62,11 @@ npm run examples   # regenerate XML/PDF sample files in public/beispiele
 ```
 
 Requirements: Node.js ≥ 20.9 (developed on Node 24), npm. No global Python is needed at
-runtime; `npm run generate:og` needs Python 3 + Pillow.
+runtime; `npm run generate:og` needs Python 3 + Pillow; `npm run generate:icons` uses sharp.
 
-Current baseline: **30 tools, 35 page routes** (30 tool pages + home + tools +
-3 legal pages), all statically prerendered except `POST /api/ust-id`. **19 Vitest tests**.
+Current baseline: **30 tools, 6 guides, 43 page routes** (30 tool pages + home + tools +
+3 legal pages + `/ueber-uns` + `/ratgeber` + 6 guides), all statically prerendered except
+`POST /api/ust-id`. **23 Vitest tests**.
 
 ## 3. Non-negotiable product constraints
 
@@ -138,7 +139,7 @@ Detailed docs:
 | Change PDF rendering or embedding | [`src/lib/pdf/invoice-pdf.ts`](src/lib/pdf/invoice-pdf.ts); run `npm run examples`; verify with veraPDF/Mustang when available |
 | Change tax totals, dates, rounding | [`src/lib/invoice/money.ts`](src/lib/invoice/money.ts), [`types.ts`](src/lib/invoice/types.ts); update/add tests |
 | Change validator rules | [`src/lib/invoice/validate.ts`](src/lib/invoice/validate.ts); keep code/issue labels consistent; add regression tests; never overstate certification |
-| Change tool SEO/conversion copy | `src/lib/tools/*.ts`; keep title+`| KlarRechnung` ≤ 66 chars, description ≤ 160; update FAQs/schema automatically |
+| Change tool SEO/conversion copy | `src/lib/tools/*.ts`; keep title + site suffix ≤ 66 chars total, description ≤ 160; update FAQs/schema automatically |
 | Change UI design | `src/app/globals.css` and components; no new gradients; test 390 px mobile, focus states, contrast; a11y expectations in [`docs/TESTING.md`](docs/TESTING.md) |
 | Change legal content / dates | [`docs/OPERATIONS.md`](docs/OPERATIONS.md); update sources, `SITE.lastUpdated`, dateModified/sitemap dates, sample dates, README |
 | Plan next feature | [`docs/FEATURES.md`](docs/FEATURES.md); add to tracker with a status and priority |
@@ -159,8 +160,9 @@ Detailed docs:
   The ZUGFeRD generator emits **CII** with `urn:cen.eu:en16931:2017` (EN 16931 profile).
 - Endpoints: explicit `electronicAddress`/scheme wins, otherwise the email is used with
   scheme `EM`. Do not remove the schema fields from validation.
-- XRechnung validation requires the XRechnung customization ID; ZUGFeRD validation requires
-  CII and a ZUGFeRD/Factur-X profile. Format mismatch is a failure of the selected target.
+- XRechnung validation requires the XRechnung customization ID; ZUGFeRD validation targets
+  ZUGFeRD/Factur-X (normally CII) and requires a ZUGFeRD/Factur-X profile. Format mismatch is
+  a failure of the selected target. Known profile-ID edge case: see TECH-12 in `docs/BUGS.md`.
 - `buildImportCandidate()` intentionally **blocks** non-380 documents, non-EUR, allowances/
   charges, tax categories outside S/E/AE, AE mixed with other categories and empty lines.
   Do not "fix" this by silently dropping data. Direct XRechnung XML is passed through for
@@ -183,8 +185,8 @@ update **all** of these together:
    [`docs/OPERATIONS.md`](docs/OPERATIONS.md#5-legal-content-baseline)).
 2. `SITE.lastUpdated` and `SITE.copyrightYear` in `src/lib/site.ts`.
 3. Affected tool copy and FAQs in `src/lib/tools/*.ts`.
-4. Hardcoded schema dates: `dateModified` in `src/components/tool-page.tsx` and
-   `lastModified` in `src/app/sitemap.ts`.
+4. Per-item `updated` dates on changed tools/guides (drive "Stand", `dateModified`, sitemap);
+   the static-page date in `src/app/sitemap.ts`.
 5. Homepage freshness/kicker text in `src/app/page.tsx`.
 6. Sample invoice dates/numbers in `src/lib/invoice/examples.ts` and assets regenerated with
    `npm run examples`.

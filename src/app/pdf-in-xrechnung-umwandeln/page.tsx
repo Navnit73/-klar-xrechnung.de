@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/pdf-in-xrechnung-umwandeln",
+  image: "/og/pdf-in-xrechnung-umwandeln",
 });
 
 export default function Page() {

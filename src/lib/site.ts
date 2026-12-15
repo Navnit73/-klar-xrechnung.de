@@ -29,3 +29,13 @@ export function absoluteUrl(path = "/"): string {
   if (path.startsWith("http")) return path;
   return `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+/** "2026-12-15" → "15. Dezember 2026" */
+export function formatGermanDate(isoDate: string): string {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("de-DE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

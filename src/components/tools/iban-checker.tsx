@@ -4,20 +4,12 @@ import { useState } from "react";
 import { Icon } from "@/components/icon";
 import { TextField } from "./text-field";
 import { validateIban } from "@/lib/iban";
-import { copyToClipboard } from "@/lib/download";
+import { CopyButton } from "./copy-button";
 
 export function IbanChecker() {
   const [value, setValue] = useState("DE02 1203 0000 0000 2020 51");
-  const [copied, setCopied] = useState(false);
   const result = validateIban(value);
 
-  async function copyIban() {
-    const ok = await copyToClipboard(result.formatted);
-    if (ok) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    }
-  }
 
   return (
     <div className="calc-grid">
@@ -84,9 +76,7 @@ export function IbanChecker() {
               <strong className="mono" style={{ overflowWrap: "anywhere" }}>{result.formatted}</strong>
             </div>
             <div className="result-actions">
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => void copyIban()}>
-                <Icon name="Copy" size={15} /> {copied ? "Kopiert" : "Formatierte IBAN kopieren"}
-              </button>
+              <CopyButton text={result.formatted} label="Formatierte IBAN kopieren" />
             </div>
           </>
         ) : null}

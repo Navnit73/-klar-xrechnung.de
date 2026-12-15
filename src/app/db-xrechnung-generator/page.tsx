@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/db-xrechnung-generator",
+  image: "/og/db-xrechnung-generator",
 });
 
 export default function Page() {

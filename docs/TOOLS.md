@@ -81,6 +81,8 @@ Each object in `src/lib/tools/*.ts` follows `ToolDefinition` and is used for bot
   steps: ["…", "…", "…"],             // rendered as numbered steps
   faqs: [{ question: "…", answer: "…" }], // ≥ 3, FAQPage schema
   related: ["xrechnung-validator", "…"],  // must exist; sidebar links
+  updated: "2026-12-15",              // ISO review date → "Stand", WebPage dateModified, sitemap lastmod
+  sources: [SOURCES.ustg14],          // ≥ 1 official link from src/lib/sources.ts; "Quellen" card + schema citation
   featured: true,                     // home page featured list (optional)
   badge: "Beliebt",                   // card badge (optional)
 }

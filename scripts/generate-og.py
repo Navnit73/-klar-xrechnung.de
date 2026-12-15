@@ -28,9 +28,9 @@ d.rectangle([0, 8, W, 12], fill=GREEN_LIGHT)
 
 # Logo
 logo_x, logo_y, logo_s = 72, 55, 46
-d.rounded_rectangle([logo_x, logo_y, logo_x + logo_s, logo_y + logo_s], radius=12, fill=WHITE)
-d.line([(logo_x + 14, logo_y + 10), (logo_x + 27, logo_y + 10), (logo_x + 34, logo_y + 17), (logo_x + 34, logo_y + 36), (logo_x + 14, logo_y + 36), (logo_x + 14, logo_y + 10)], fill=NAVY, width=2)
-d.line([(logo_x + 19, logo_y + 25), (logo_x + 25, logo_y + 31), (logo_x + 33, logo_y + 21)], fill=GREEN, width=3)
+# Brand mark rendered by scripts/generate-icons.mjs (run that first).
+mark = Image.open("public/brand/logo-mark-512.png").convert("RGBA").resize((logo_s, logo_s), Image.LANCZOS)
+img.paste(mark, (logo_x, logo_y), mark)
 d.text((logo_x + logo_s + 14, logo_y + 3), "KlarRechnung", font=bold(30), fill=WHITE)
 
 # Kicker

@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/netto-brutto-rechner",
+  image: "/og/netto-brutto-rechner",
 });
 
 export default function Page() {

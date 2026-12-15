@@ -52,10 +52,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: [{ url: "/icon.svg", type: "image/svg+xml" }],
-  },
   formatDetection: { telephone: false, email: false, address: false },
   keywords: [
     "XRechnung",

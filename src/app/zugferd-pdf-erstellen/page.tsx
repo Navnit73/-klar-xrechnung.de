@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/zugferd-pdf-erstellen",
+  image: "/og/zugferd-pdf-erstellen",
 });
 
 export default function Page() {

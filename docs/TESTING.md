@@ -1,6 +1,6 @@
 # Testing and Verification
 
-> Last reviewed: **2026-12-15**. Current baseline: **19 Vitest tests** in 2 files.
+> Last reviewed: **2026-12-15**. Current baseline: **23 Vitest tests** in 2 files.
 > No browser/component test suite is checked in.
 
 ## 1. Commands
@@ -62,7 +62,7 @@ gate. Adding Playwright/e2e tests is tracked in FEATURES.
 
 The following was verified with Playwright in Chromium against the production build:
 
-- all 35 page routes — one H1 each, no console errors, no failed page resources;
+- all 43 page routes — one H1 each, no console/page errors;
 - mobile 390 × 844 layout — no horizontal document overflow across routes; header `<details>`
   menu opens; long URNs wrap;
 - XRechnung generator — default demo generates XML and PDF downloads; XML validated externally;
@@ -72,7 +72,7 @@ The following was verified with Playwright in Chromium against the production bu
 - XRechnung XML → PDF/A-3B download;
 - plain PDF → XRechnung flow: PDF.js worker under CSP extracts text, review appears, generator
   receives visible fields (invoice number, dates, reference, IBAN, net amount);
-- ZUGFeRD-in-XRechnung conversion flow and direct XML output;
+- ZUGFeRD-in-XRechnung conversion flow;
 - PDF → numbers/downloads for all generator modes (invoice/xrechnung/zugferd/Klein/DB);
 - calculators: VAT, net/gross, Skonto, Mahngebühren, Stundensatz, deadlines, GoBD, threshold,
   invoice number persistence, USt-ID/VIES, IBAN, tools search;

@@ -87,9 +87,10 @@ src/
     beispiele/             generated XML/PDF samples
     fonts/                 postinstall-copied Inter TTFs
     pdf.worker.min.mjs     postinstall-copied PDF.js worker
-    og-image.png, icon.svg
+    og-image.png, icon-192/512.png, icon-maskable-512.png, brand/logo-mark(.svg|-512.png)
   scripts/
     prepare-assets.mjs     postinstall asset copy
+    generate-icons.mjs     brand mark → icon.svg, favicon.ico, apple-icon.png, manifest/logo PNGs
     generate-examples.ts   regenerate public/beispiele
     generate-og.py         regenerate public/og-image.png (Python + Pillow)
   preview/                 screenshots for README/release review
@@ -169,7 +170,14 @@ path })` (or explicit equivalent) so canonical/OpenGraph/Twitter fields are comp
 The site's content and internal linking are driven by `ToolDefinition`:
 
 - `src/lib/tool-types.ts` — contract (slug, name, category, icon, title, description, h1,
-  lead, featureList, sections, steps, faqs, related, featured, badge).
+  lead, featureList, sections, steps, faqs, related, updated, sources, featured, badge).
+- `src/lib/sources.ts` — verified official source links (laws, KoSIT, FeRD, VIES, BZSt,
+  Bundesbank) shared by tools, guides and `/ueber-uns`.
+- `src/lib/guides.ts` — `/ratgeber/[slug]` guide articles (Article schema); each lists the
+  tools it links to, and tool pages link back to the guides that reference them.
+- `src/app/og/[slug]/route.tsx` — prerendered 1200×630 social image per tool/guide
+  (`next/og`, Inter TTFs from `public/fonts`); `pageMetadata({ image })` points at it.
+- `src/app/llms.txt/route.ts` — plain-text site index generated from tools and guides.
 - `src/lib/tools/{xrechnung,zugferd,rechnung,compliance}.ts` — all German copy per tool.
 - `src/lib/tools.ts` — flatten into `TOOLS`, detect duplicate slugs at module load, expose
   `getTool`, `getToolsByCategory`, `getRelatedTools`, `getFeaturedTools`.
@@ -282,7 +290,15 @@ Key modules:
   (prose/FAQ/sidebar), `site-footer`; the tool workspace uses a two-column layout on large
   screens and stacks on mobile.
 - Accessibility expectations: single H1 per page, labelled form fields, visible focus states,
-  semantic buttons/links, skip link, contrast verified with axe during initial build. Do not
+  semantic buttons/links, skip link, contrast verified with axe during initial build.
+- Contrast tokens: `--green` #0b7a57 (white text 5.3:1), `--control-border` (3.2:1 for inputs
+  and secondary buttons), `--focus` blue ring (white on dark sections), `--disabled-*`.
+- Button states live in one CSS block after the variants: `:hover`, `:active`, `:focus-visible`,
+  `:disabled` (neutral grey), `aria-busy="true"` (spinner, keeps variant colour),
+  `data-state="success" | "error"`. Copy actions use `CopyButton` / `useCopyState`
+  (`src/components/tools/copy-button.tsx`), which also announces the result via `role="status"`.
+- Semantic colours: green = success/valid, amber = warning, red = error, blue = info/focus
+  (`status-*`, `notice-*`, `badge-*`). Do not
   regress these. See TESTING for the current (manual) verification baseline.
 - Mobile behavior: header nav collapses into a `<details>` mobile menu; line-item grid and
   prose stacks; long URNs use defensive wrapping. Check 390 px after UI changes.

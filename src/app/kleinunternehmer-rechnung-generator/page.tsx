@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/kleinunternehmer-rechnung-generator",
+  image: "/og/kleinunternehmer-rechnung-generator",
 });
 
 export default function Page() {

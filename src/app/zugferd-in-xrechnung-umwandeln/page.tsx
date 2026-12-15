@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/zugferd-in-xrechnung-umwandeln",
+  image: "/og/zugferd-in-xrechnung-umwandeln",
 });
 
 export default function Page() {

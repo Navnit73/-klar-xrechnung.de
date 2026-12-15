@@ -40,7 +40,7 @@
 | Tools | 30 tool pages: 8 XRechnung, 5 ZUGFeRD/PDF, 10 invoice/calculator, 7 compliance |
 | Page routes | 35: 30 tool pages + home + tools directory + 3 legal pages; `/api/ust-id` is a POST route |
 | Stack | Next.js 16.5.1, React 19.3.1, TypeScript, custom CSS, Vitest 4 |
-| Automated tests | 19 Vitest tests (ageing invoice engine + tool registry) |
+| Automated tests | 23 Vitest tests (invoice engine + tool and guide registry) |
 | Specialised external checks | KoSIT 1.6.3 (XRechnung config 2026-08-31), veraPDF 1.30.4, Mustang 2.27.0 — run manually; see TESTING |
 | Data handling | Invoice XML/PDF processed in browser; only optional USt-ID VIES lookup reaches the server |
 | Launch state | **Not ready for public launch until legal operator/contact/domain configuration is filled**; see BUGS |

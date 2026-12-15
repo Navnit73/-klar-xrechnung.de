@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/ust-id-validator",
+  image: "/og/ust-id-validator",
 });
 
 export default function Page() {

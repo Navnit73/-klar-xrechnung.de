@@ -1,8 +1,11 @@
 import type { ToolDefinition } from "../tool-types";
+import { SOURCES } from "../sources";
 
 export const ZUGFERD_TOOLS: ToolDefinition[] = [
   {
     slug: "zugferd-validator",
+    updated: "2026-12-15",
+    sources: [SOURCES.ferdZugferd, SOURCES.ustg14],
     name: "ZUGFeRD Validator",
     category: "zugferd",
     icon: "BadgeCheck",
@@ -71,6 +74,8 @@ export const ZUGFERD_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "zugferd-viewer",
+    updated: "2026-12-15",
+    sources: [SOURCES.ferdZugferd, SOURCES.ustg14b],
     name: "ZUGFeRD Viewer",
     category: "zugferd",
     icon: "FileSearch",
@@ -134,6 +139,8 @@ export const ZUGFERD_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "zugferd-pdf-erstellen",
+    updated: "2026-12-15",
+    sources: [SOURCES.ferdZugferd, SOURCES.ustg14],
     name: "ZUGFeRD PDF erstellen",
     category: "zugferd",
     icon: "FilePlus2",
@@ -204,6 +211,8 @@ export const ZUGFERD_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "pdf-in-xrechnung-umwandeln",
+    updated: "2026-12-15",
+    sources: [SOURCES.kositXrechnung, SOURCES.ferdZugferd, SOURCES.ustg14],
     name: "PDF in XRechnung umwandeln",
     category: "zugferd",
     icon: "FileUp",
@@ -275,6 +284,8 @@ export const ZUGFERD_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "zugferd-in-xrechnung-umwandeln",
+    updated: "2026-12-15",
+    sources: [SOURCES.ferdZugferd, SOURCES.kositXrechnung],
     name: "ZUGFeRD in XRechnung umwandeln",
     category: "zugferd",
     icon: "Repeat2",

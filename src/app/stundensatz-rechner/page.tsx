@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/stundensatz-rechner",
+  image: "/og/stundensatz-rechner",
 });
 
 export default function Page() {

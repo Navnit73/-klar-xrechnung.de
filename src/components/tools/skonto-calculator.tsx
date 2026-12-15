@@ -5,7 +5,7 @@ import { Icon } from "@/components/icon";
 import { TextField } from "./text-field";
 import { addDaysISO, dateToGerman, isValidISODate } from "@/lib/invoice/dates";
 import { formatEUR, parseNumberInput, roundMoney } from "@/lib/invoice/money";
-import { copyToClipboard } from "@/lib/download";
+import { CopyButton } from "./copy-button";
 
 export function SkontoCalculator() {
   const [gross, setGross] = useState("1.190,00");
@@ -14,7 +14,6 @@ export function SkontoCalculator() {
   const [netDays, setNetDays] = useState("30");
   const [issueDate, setIssueDate] = useState("2026-12-01");
   const [paymentDate, setPaymentDate] = useState("2026-12-08");
-  const [copied, setCopied] = useState(false);
 
   const amount = parseNumberInput(gross);
   const rate = parseNumberInput(percent);
@@ -44,15 +43,7 @@ export function SkontoCalculator() {
       ? roundMoney((discount / (amount - discount)) * (360 / daysGained) * 100)
       : 0;
 
-  async function copyResult() {
-    const ok = await copyToClipboard(
-      `Rechnungsbetrag: ${formatEUR(amount)} · Skonto: ${formatEUR(discount)} · Zahlbetrag: ${formatEUR(payment)} · Effektiver Jahreszins: ${annualReturn.toLocaleString("de-DE")} %`,
-    );
-    if (ok) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    }
-  }
+  const copyText = `Rechnungsbetrag: ${formatEUR(amount)} · Skonto: ${formatEUR(discount)} · Zahlbetrag: ${formatEUR(payment)} · Effektiver Jahreszins: ${annualReturn.toLocaleString("de-DE")} %`;
 
   return (
     <div className="calc-grid">
@@ -116,9 +107,7 @@ export function SkontoCalculator() {
           Skontofrist und Fälligkeit). Die Berechnung unterstellt 360 Zinstage.
         </div>
         <div className="result-actions">
-          <button type="button" className="btn btn-secondary btn-sm" onClick={() => void copyResult()}>
-            <Icon name="Copy" size={15} /> {copied ? "Kopiert" : "Ergebnis kopieren"}
-          </button>
+          <CopyButton text={copyText} label="Ergebnis kopieren" />
         </div>
         <p className="fine-print mt-16">
           Die Berechnung ist eine kaufmännische Orientierung. Ob Skonto auf den

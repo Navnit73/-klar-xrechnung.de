@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/icon";
 import { SITE } from "@/lib/site";
-import { copyToClipboard } from "@/lib/download";
+import { CopyAnnouncer, CopyButton, useCopyState } from "./copy-button";
 
 interface Circle {
   next: number;
@@ -30,7 +30,7 @@ export function RechnungsnummerGenerator() {
   const [year, setYear] = useState(String(SITE.copyrightYear));
   const [digits, setDigits] = useState("4");
   const [circles, setCircles] = useState<Record<string, Circle>>({});
-  const [copied, setCopied] = useState(false);
+  const { state: copyState, copy } = useCopyState();
   const [storageError, setStorageError] = useState(false);
 
   useEffect(() => {
@@ -79,20 +79,7 @@ export function RechnungsnummerGenerator() {
       [key]: { next: current.next + 1, last: number },
     };
     persist(nextCircles);
-    const ok = await copyToClipboard(number);
-    if (ok) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    }
-  }
-
-  async function copyLast() {
-    if (!current.last) return;
-    const ok = await copyToClipboard(current.last);
-    if (ok) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    }
+    await copy(number);
   }
 
   return (
@@ -196,18 +183,17 @@ export function RechnungsnummerGenerator() {
             className="btn btn-primary"
             onClick={() => void generate()}
             disabled={!settingsValid}
+            data-state={copyState === "idle" ? undefined : copyState}
           >
-            <Icon name="Plus" size={16} /> {copied ? "Erzeugt und kopiert" : "Nächste Nummer erzeugen"}
+            <Icon name={copyState === "idle" ? "Plus" : copyState === "success" ? "Check" : "CircleAlert"} size={16} />
+            {copyState === "success"
+              ? "Erzeugt und kopiert"
+              : copyState === "error"
+                ? "Erzeugt – Kopieren nicht möglich"
+                : "Nächste Nummer erzeugen"}
           </button>
-          {current.last ? (
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={() => void copyLast()}
-            >
-              <Icon name="Copy" size={15} /> Zuletzt vergebene kopieren
-            </button>
-          ) : null}
+          <CopyAnnouncer state={copyState} />
+          {current.last ? <CopyButton text={current.last} label="Zuletzt vergebene kopieren" /> : null}
         </div>
         <div className="formula">
           <strong>Aktuelles Muster:</strong>{" "}

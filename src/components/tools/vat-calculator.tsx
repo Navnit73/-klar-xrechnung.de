@@ -5,7 +5,7 @@ import { Icon } from "@/components/icon";
 import { TextField } from "./text-field";
 import { parseNumberInput } from "@/lib/invoice/money";
 import { formatEUR, roundMoney } from "@/lib/invoice/money";
-import { copyToClipboard } from "@/lib/download";
+import { CopyButton } from "./copy-button";
 
 const RATES = [19, 7, 0];
 
@@ -13,7 +13,6 @@ export function VatCalculator() {
   const [direction, setDirection] = useState<"netto" | "brutto">("netto");
   const [amount, setAmount] = useState("1.000,00");
   const [rate, setRate] = useState(19);
-  const [copied, setCopied] = useState(false);
 
   const raw = parseNumberInput(amount);
   const valid = Number.isFinite(raw) && raw >= 0;
@@ -25,14 +24,7 @@ export function VatCalculator() {
   const grossRounded = roundMoney(gross);
   const taxRounded = roundMoney(grossRounded - netRounded);
 
-  async function copyResult() {
-    const text = `Netto: ${formatEUR(netRounded)} · Umsatzsteuer (${rate} %): ${formatEUR(taxRounded)} · Brutto: ${formatEUR(grossRounded)}`;
-    const ok = await copyToClipboard(text);
-    if (ok) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    }
-  }
+  const copyText = `Netto: ${formatEUR(netRounded)} · Umsatzsteuer (${rate} %): ${formatEUR(taxRounded)} · Brutto: ${formatEUR(grossRounded)}`;
 
   return (
     <div className="calc-grid">
@@ -122,9 +114,7 @@ export function VatCalculator() {
           Cent gerundet.
         </div>
         <div className="result-actions">
-          <button type="button" className="btn btn-secondary btn-sm" onClick={() => void copyResult()}>
-            <Icon name="Copy" size={15} /> {copied ? "Kopiert" : "Ergebnis kopieren"}
-          </button>
+          <CopyButton text={copyText} label="Ergebnis kopieren" />
         </div>
         <p className="fine-print mt-16">
           Die Anwendung des richtigen Steuersatzes hängt von der konkreten

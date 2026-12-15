@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/rechnungsnummer-generator",
+  image: "/og/rechnungsnummer-generator",
 });
 
 export default function Page() {

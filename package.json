@@ -13,6 +13,7 @@
     "postinstall": "node scripts/prepare-assets.mjs",
     "examples": "tsx scripts/generate-examples.ts",
     "check": "npm run lint && npm run typecheck && npm test",
+    "generate:icons": "node scripts/generate-icons.mjs",
     "generate:og": "python3 scripts/generate-og.py"
   },
   "dependencies": {

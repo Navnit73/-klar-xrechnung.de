@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/reverse-charge-checker",
+  image: "/og/reverse-charge-checker",
 });
 
 export default function Page() {

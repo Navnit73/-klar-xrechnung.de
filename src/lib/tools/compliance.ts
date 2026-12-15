@@ -1,8 +1,11 @@
 import type { ToolDefinition } from "../tool-types";
+import { SOURCES } from "../sources";
 
 export const COMPLIANCE_TOOLS: ToolDefinition[] = [
   {
     slug: "ust-id-validator",
+    updated: "2026-12-15",
+    sources: [SOURCES.vies, SOURCES.bzstUstId, SOURCES.ustg18e],
     name: "USt-ID Validator",
     category: "compliance",
     icon: "BadgeCheck",
@@ -73,10 +76,12 @@ export const COMPLIANCE_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "reverse-charge-checker",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg13b, SOURCES.ustg14a],
     name: "Reverse-Charge-Checker",
     category: "compliance",
     icon: "ArrowLeftRight",
-    title: "Reverse Charge prüfen – § 13b & EU-B2B Checker",
+    title: "Reverse-Charge-Checker – § 13b UStG & EU",
     description:
       "Prüfen, ob bei Ihrer Rechnung Reverse Charge greift – nach Sitz, Leistungsart und Unternehmereigenschaft. Mit Hinweisen zur Rechnungsstellung.",
     h1: "Reverse-Charge-Checker für B2B-Rechnungen",
@@ -142,6 +147,8 @@ export const COMPLIANCE_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "e-rechnung-pflicht-check",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg14, SOURCES.ustg27, SOURCES.ustdv33, SOURCES.ustdv34a],
     name: "E-Rechnung Pflicht Check",
     category: "compliance",
     icon: "CalendarClock",
@@ -189,7 +196,7 @@ export const COMPLIANCE_TOOLS: ToolDefinition[] = [
       {
         question: "Gilt die E-Rechnungspflicht auch für Kleinunternehmer?",
         answer:
-          "Ja. Die Pflicht betrifft grundsätzlich alle Unternehmer im B2B-Bereich, auch Kleinunternehmer nach § 19 UStG. Empfangen müssen sie E-Rechnungen seit 2025; beim Ausstellen gelten die Übergangsfristen bis 2027/2028.",
+          "Teilweise. Kleinunternehmer nach § 19 UStG müssen E-Rechnungen seit 2025 empfangen können. Vom Ausstellen sind sie nach § 34a UStDV ausgenommen: Sie dürfen weiterhin Papier- oder PDF-Rechnungen schreiben, eine E-Rechnung aber freiwillig ausstellen.",
       },
       {
         question: "Gilt die Pflicht für Rechnungen an Privatkunden?",
@@ -217,6 +224,8 @@ export const COMPLIANCE_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "e-rechnung-formatberater",
+    updated: "2026-12-15",
+    sources: [SOURCES.kositXrechnung, SOURCES.ferdZugferd, SOURCES.ustg14],
     name: "E-Rechnung Formatberater",
     category: "compliance",
     icon: "Compass",
@@ -278,6 +287,8 @@ export const COMPLIANCE_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "rechnungspruefer",
+    updated: "2026-12-15",
+    sources: [SOURCES.ustg14, SOURCES.ustdv33],
     name: "Rechnungsprüfer",
     category: "compliance",
     icon: "ClipboardList",
@@ -345,6 +356,8 @@ export const COMPLIANCE_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "iban-pruefen",
+    updated: "2026-12-15",
+    sources: [SOURCES.bundesbankIban],
     name: "IBAN prüfen",
     category: "compliance",
     icon: "Landmark",
@@ -406,6 +419,8 @@ export const COMPLIANCE_TOOLS: ToolDefinition[] = [
   },
   {
     slug: "gobd-aufbewahrungsrechner",
+    updated: "2026-12-15",
+    sources: [SOURCES.ao147, SOURCES.hgb257, SOURCES.ustg14b],
     name: "GoBD-Aufbewahrungsrechner",
     category: "compliance",
     icon: "Archive",

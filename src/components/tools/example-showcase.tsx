@@ -118,6 +118,7 @@ export function ExampleShowcase() {
                   className="btn btn-secondary btn-sm"
                   onClick={() => void validate(example)}
                   disabled={busyId === example.id}
+                  aria-busy={busyId === example.id}
                 >
                   <Icon name="ShieldCheck" size={15} />
                   {busyId === example.id ? "Wird geprüft …" : "Beispiel prüfen"}

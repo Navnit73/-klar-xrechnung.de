@@ -27,7 +27,7 @@ export async function generateMetadata({
     description: guide.description,
     path: `/ratgeber/${guide.slug}`,
     type: "article",
-    image: `/og/${guide.slug}`,
+    image: `/og/${guide.slug}.png`,
   });
 }
 
@@ -53,7 +53,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             headline: guide.h1,
             description: guide.description,
             path,
-            image: `/og/${guide.slug}`,
+            image: `/og/${guide.slug}.png`,
             dateModified: guide.updated,
             citations: guide.sources.map((source) => source.url),
           }),

@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/e-rechnung-pflicht-check",
-  image: "/og/e-rechnung-pflicht-check",
+  image: "/og/e-rechnung-pflicht-check.png",
 });
 
 export default function Page() {

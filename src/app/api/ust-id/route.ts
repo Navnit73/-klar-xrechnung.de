@@ -29,6 +29,9 @@ function rateLimit(ip: string): boolean {
 }
 
 function ipFrom(request: Request): string {
+  // Set by Cloudflare and not client-controlled; the first X-Forwarded-For entry can be spoofed.
+  const cfIp = request.headers.get("cf-connecting-ip");
+  if (cfIp) return cfIp;
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0]?.trim() || "unbekannt";
   return request.headers.get("x-real-ip") || "unbekannt";

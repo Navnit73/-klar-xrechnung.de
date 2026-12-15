@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/rechnungsfristen-rechner",
-  image: "/og/rechnungsfristen-rechner",
+  image: "/og/rechnungsfristen-rechner.png",
 });
 
 export default function Page() {

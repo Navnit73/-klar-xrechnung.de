@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/mehrwertsteuer-rechner",
-  image: "/og/mehrwertsteuer-rechner",
+  image: "/og/mehrwertsteuer-rechner.png",
 });
 
 export default function Page() {

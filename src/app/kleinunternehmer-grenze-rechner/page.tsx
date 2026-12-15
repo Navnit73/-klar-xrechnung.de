@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/kleinunternehmer-grenze-rechner",
-  image: "/og/kleinunternehmer-grenze-rechner",
+  image: "/og/kleinunternehmer-grenze-rechner.png",
 });
 
 export default function Page() {

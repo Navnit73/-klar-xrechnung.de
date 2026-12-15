@@ -58,7 +58,7 @@ implemented; known limits are linked in the notes.
 | ID | Capability | Status | Evidence / notes |
 |---|---|---|---|
 | PF-01 | German native UX, premium flat design | Done | 30 tool pages; custom CSS tokens; no gradients/Tailwind |
-| PF-02 | SEO metadata, canonicals, OG/Twitter, schema | Done | `pageMetadata` + JSON-LD schemas; 43 canonical page URLs; per-page OG images via `/og/[slug]` |
+| PF-02 | SEO metadata, canonicals, OG/Twitter, schema | Done | `pageMetadata` + JSON-LD schemas; 43 canonical page URLs; per-page OG images pre-generated to `/og/<slug>.png` |
 | PF-03 | Sitemap, robots, manifest, OG image | Done | sitemap 43 URLs with per-page `lastmod`; robots disallows `/api/`; `/llms.txt` |
 | PF-04 | Browser-side invoice/PDF processing | Done | No invoice upload; only VIES on server |
 | PF-05 | Secure-ish XML handling (no DTD/entity expansion) | Done | DOCTYPE/ENTITY rejection; 8 MB limit; test coverage |

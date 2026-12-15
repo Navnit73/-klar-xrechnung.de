@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/skonto-rechner",
-  image: "/og/skonto-rechner",
+  image: "/og/skonto-rechner.png",
 });
 
 export default function Page() {

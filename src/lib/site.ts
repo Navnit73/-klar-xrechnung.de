@@ -17,6 +17,7 @@ export const SITE = {
     street: process.env.NEXT_PUBLIC_OPERATOR_STREET || "[Straße und Hausnummer ergänzen]",
     postalCode: process.env.NEXT_PUBLIC_OPERATOR_POSTAL_CODE || "[PLZ]",
     city: process.env.NEXT_PUBLIC_OPERATOR_CITY || "[Ort]",
+    country: process.env.NEXT_PUBLIC_OPERATOR_COUNTRY || "Deutschland",
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "kontakt@klar-rechnung.de",
     phone: process.env.NEXT_PUBLIC_OPERATOR_PHONE || "",
     vatId: process.env.NEXT_PUBLIC_OPERATOR_VAT_ID || "",

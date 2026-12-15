@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/gobd-aufbewahrungsrechner",
-  image: "/og/gobd-aufbewahrungsrechner",
+  image: "/og/gobd-aufbewahrungsrechner.png",
 });
 
 export default function Page() {

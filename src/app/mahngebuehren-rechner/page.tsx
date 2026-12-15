@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/mahngebuehren-rechner",
-  image: "/og/mahngebuehren-rechner",
+  image: "/og/mahngebuehren-rechner.png",
 });
 
 export default function Page() {

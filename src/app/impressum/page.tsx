@@ -27,7 +27,7 @@ export default function ImpressumPage() {
             <br />
             {op.postalCode} {op.city}
             <br />
-            Deutschland
+            {op.country}
           </p>
 
           <h2>Kontakt</h2>
@@ -44,7 +44,7 @@ export default function ImpressumPage() {
 
           <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
           <p>
-            {op.name}, {op.street}, {op.postalCode} {op.city}
+            {op.name}, {op.street}, {op.postalCode} {op.city}, {op.country}
           </p>
 
           {op.vatId ? (

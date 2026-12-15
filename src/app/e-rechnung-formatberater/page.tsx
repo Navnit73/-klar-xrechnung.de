@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: tool.title,
   description: tool.description,
   path: "/e-rechnung-formatberater",
-  image: "/og/e-rechnung-formatberater",
+  image: "/og/e-rechnung-formatberater.png",
 });
 
 export default function Page() {

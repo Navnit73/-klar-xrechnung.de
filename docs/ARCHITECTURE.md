@@ -175,7 +175,7 @@ The site's content and internal linking are driven by `ToolDefinition`:
   Bundesbank) shared by tools, guides and `/ueber-uns`.
 - `src/lib/guides.ts` — `/ratgeber/[slug]` guide articles (Article schema); each lists the
   tools it links to, and tool pages link back to the guides that reference them.
-- `src/app/og/[slug]/route.tsx` — prerendered 1200×630 social image per tool/guide
+- `scripts/generate-og-images.tsx` — build-time 1200×630 social image per tool/guide → `public/og/<slug>.png`
   (`next/og`, Inter TTFs from `public/fonts`); `pageMetadata({ image })` points at it.
 - `src/app/llms.txt/route.ts` — plain-text site index generated from tools and guides.
 - `src/lib/tools/{xrechnung,zugferd,rechnung,compliance}.ts` — all German copy per tool.

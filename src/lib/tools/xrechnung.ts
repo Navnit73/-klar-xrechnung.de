@@ -2,7 +2,7 @@ import type { ToolDefinition } from "../tool-types";
 import { SOURCES } from "../sources";
 
 export const XRECHNUNG_TOOLS: ToolDefinition[] = [
-  {
+   {
     slug: "xrechnung-generator",
     updated: "2026-12-15",
     sources: [SOURCES.kositXrechnung, SOURCES.kositVersions, SOURCES.ustg14],
@@ -11,14 +11,15 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
     icon: "FileCode2",
     title: "XRechnung Generator – kostenlos XML erstellen",
     description:
-      "XRechnung 3.0.2 als UBL-XML erstellen: Pflichtfelder, Steuern und Summen werden geprüft. Kostenlos, ohne Anmeldung, direkt im Browser.",
+      "XRechnung Generator für XRechnung 3.0.2 (UBL-XML): Pflichtfelder und Summen werden geprüft, auch für Rechnungen an die Bahn. Kostenlos, ohne Anmeldung.",
     h1: "XRechnung Generator – Rechnung als XML erstellen",
     lead:
-      "Erstellen Sie aus Ihren Rechnungsdaten eine XRechnung 3.0.2 im UBL-Format. Verkäufer, Käufer, elektronische Adressen, Zahlungsdaten und Steuern werden dabei automatisch auf die Pflichtfelder der XRechnung geprüft – lokal in Ihrem Browser.",
+      "Dieser XRechnung Generator macht aus Ihren Rechnungsdaten eine XRechnung 3.0.2 im UBL-Format – ohne Anmeldung und lokal in Ihrem Browser. Verkäufer, Käufer, elektronische Adressen, Zahlungsdaten und Steuern werden automatisch auf die Pflichtfelder geprüft.",
     featureList: [
       "XRechnung 3.0.2 als UBL-XML mit Profilkennung",
-      "Pflichtfeldprüfung inklusive Buyer Reference und Kontaktdaten",
-      "PDF-Vorschau und optionale XML-Einbettung",
+      "Pflichtfeldprüfung inklusive Buyer Reference, Leitweg-ID und Kontaktdaten",
+      "PDF-Vorschau und optionale XML-Einbettung (PDF/A-3)",
+      "Steuermodi: Regelbesteuerung, § 19 UStG und Reverse Charge",
       "Keine Anmeldung, keine Datenübertragung",
     ],
     sections: [
@@ -26,16 +27,16 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
         title: "Von der Rechnung zur XRechnung 3.0.2",
         paragraphs: [
           "Die XRechnung ist der deutsche CIUS-Standard auf Basis von EN 16931 und wird vor allem für Rechnungen an öffentliche Auftraggeber verlangt. Seit XRechnung 3.0 gilt die Kennung urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0 – auch bei der aktuellen Spezifikation 3.0.2.",
-          "Der Generator führt Sie durch die Pflichtangaben und erzeugt eine UBL-2.1-Rechnung. Die Kennung ist bewusst auf XRechnung 3.0 ausgelegt; eine ältere 2.x-Kennung wird nicht erzeugt.",
+          "Das Tool führt Sie durch die Pflichtangaben und erzeugt eine UBL-2.1-Rechnung. Die Kennung ist bewusst auf XRechnung 3.0 ausgelegt; eine ältere 2.x-Kennung wird nicht erzeugt.",
         ],
       },
       {
         title: "Pflichtfelder, die wir mitdenken",
         paragraphs: [
-          "XRechnung verlangt mehr als eine klassische Rechnung mit Beträgen. Besonders die elektronische Adresse und der Ansprechpartner des Verkäufers werden in der Praxis häufig vergessen:",
+          "XRechnung verlangt mehr als eine klassische Rechnung mit Beträgen. Besonders die elektronische Adresse und der Ansprechpartner des Verkäufers werden in der Praxis häufig vergessen. Fehlt eines dieser Felder, lehnen Empfänger die Datei oft ab:",
         ],
         bullets: [
-          "Buyer Reference (BT-10) – im B2B die Bestellreferenz, im B2G häufig die Leitweg-ID",
+          "Buyer Reference (BT-10) – im B2B die Bestellreferenz, im B2G die Leitweg-ID des Empfängers",
           "Name, Telefonnummer und E-Mail des Verkäufer-Ansprechpartners",
           "Elektronische Adressen von Verkäufer (BT-34) und Käufer (BT-49)",
           "USt-IdNr. oder Steuernummer des Verkäufers",
@@ -43,21 +44,47 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
         ],
       },
       {
+        title: "Deutsche Bahn XRechnung Generator oder eigenes Tool?",
+        paragraphs: [
+          "Wer Rechnungen an die Deutsche Bahn stellt, stößt im Lieferantenportal auf den DB XRechnung Generator. Er ist kostenlos und läuft als Webformular für Rechnungen an Gesellschaften der DB. Nach Angaben der DB versendet er die Rechnung nicht automatisch und prüft keine extern erstellten XRechnungen.",
+          "Unser Tool ist keine Anwendung der Deutschen Bahn, kann aber dieselbe Aufgabe übernehmen: Anders als beim DB XRechnung Generator sind Sie nicht auf einen Empfänger festgelegt, sondern nutzen dasselbe Formular für jeden Auftraggeber. Tragen Sie die Leitweg-ID als Buyer Reference ein und übermitteln Sie die XML-Datei danach auf dem von der DB vorgesehenen Weg.",
+          "Laut DB-Lieferantenportal gelten für alle deutschen Gesellschaften der DB AG die folgenden Angaben. Prüfen Sie diese vor dem Versand direkt im Portal, da sie sich ändern können:",
+        ],
+        bullets: [
+          "Leitweg-ID: 992-90009-96",
+          "Peppol-Teilnehmer-ID: 9930:de811569869",
+          "Ansprechpartner und Anleitungen: Lieferantenportal der Deutschen Bahn",
+        ],
+      },
+      {
+        title: "Wie sich das Tool von anderen Lösungen unterscheidet",
+        paragraphs: [
+          "Es gibt viele Wege zur XRechnung, und sie unterscheiden sich vor allem in den Bedingungen. Für eine einzelne Rechnung zählt meist, wie schnell Sie zur gültigen XML-Datei kommen:",
+        ],
+        bullets: [
+          "Rechnungssoftware und Plattformen bieten Rechnungsnummern, Archiv und Versand, verlangen aber häufig Konto oder Testphase",
+          "Freemium-Pläne beschränken oft die Zahl der kostenlosen Rechnungen pro Jahr oder Monat",
+          "Manche kostenlosen Generatoren erzeugen nur ZUGFeRD oder nur eine der beiden Formen",
+          "Empfängerspezifische Formulare, etwa von Konzernen, gelten nur für Rechnungen an diesen Empfänger",
+          "Hier erhalten Sie XRechnung 3.0.2, PDF-Vorschau und Pflichtfeldprüfung ohne Konto, direkt im Browser",
+        ],
+      },
+      {
         title: "Prüfung vor dem Versand",
         paragraphs: [
           "Nach der Erstellung erhalten Sie das XML und optional ein lesbares PDF. KlarRechnung prüft automatisch Pflichtfelder, Steuersummen und Rechenwege. Das ist eine belastbare Vorprüfung, ersetzt aber keine vollständige KoSIT-Validierung mit XSD und Schematron.",
-          "Für den Versand an Behörden gelten zusätzlich die Vorgaben des jeweiligen Portals, etwa zur Leitweg-ID oder zur Übermittlung. Klären Sie diese Punkte mit Ihrem Auftraggeber.",
+          "Für den Versand an Behörden und Konzerne gelten zusätzlich die Vorgaben des jeweiligen Empfängers, etwa zur Leitweg-ID, zum Portal oder zum Übermittlungsweg (E-Mail, Portal oder Peppol). Klären Sie diese Punkte vorab mit Ihrem Auftraggeber.",
         ],
       },
     ],
     steps: [
       "Rechnungssteller, Empfänger und Rechnungsdaten eintragen. Für den Test können Sie die Beispieldaten laden.",
-      "Positionen, Steuersatz und Zahlungsdaten prüfen. Der Steuermodus unterstützt Regelbesteuerung, § 19 UStG und Reverse Charge.",
-      "XRechnung XML erstellen, herunterladen und bei Bedarf mit dem XRechnung Validator gegenprüfen.",
+      "Positionen, Steuersatz, Buyer Reference und Zahlungsdaten prüfen. Der Steuermodus unterstützt Regelbesteuerung, § 19 UStG und Reverse Charge.",
+      "XRechnung XML erstellen, herunterladen, mit dem XRechnung Validator gegenprüfen und auf dem Weg Ihres Empfängers übermitteln.",
     ],
     faqs: [
       {
-        question: "Ist der XRechnung Generator dauerhaft kostenlos?",
+        question: "Ist die XRechnung-Erstellung hier dauerhaft kostenlos?",
         answer:
           "Ja. Die Nutzung ist kostenlos und ohne Konto möglich. Sie können XML und PDF herunterladen, ohne eine E-Mail-Adresse anzugeben.",
       },
@@ -67,9 +94,19 @@ export const XRECHNUNG_TOOLS: ToolDefinition[] = [
           "Es wird XRechnung 3.0.2 in der UBL-Syntax erzeugt. Die Profilkennung lautet urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0. Die Version 3.0 bleibt nach Angaben der KoSIT mindestens bis 31.07.2027 in Kraft; XRechnung 4.0 ist für Frühjahr 2027 angekündigt.",
       },
       {
+        question: "Gibt es einen Deutsche Bahn XRechnung Generator?",
+        answer:
+          "Ja, die Deutsche Bahn stellt Lieferanten im Lieferantenportal ein kostenloses Webformular für Rechnungen an DB-Gesellschaften bereit. Es erzeugt eine XML-Datei, versendet sie aber nicht automatisch. Alternativ können Sie die XRechnung mit unserem Tool erstellen. Klären Sie vor dem Versand Leitweg-ID, Bestellangaben und Übermittlungsweg mit der DB.",
+      },
+      {
         question: "Reicht die XRechnung als PDF für Behörden?",
         answer:
-          "Nein. Für B2G-Rechnungen ist die XML-Datei maßgeblich. Das PDF ist eine lesbare Kopie. Unser Generator kann die XML optional in ein PDF/A-3-Dokument einbetten, das ist aber kein Ersatz für die Einreichung der XML über den vorgesehenen Kanal.",
+          "Nein. Für B2G-Rechnungen ist die XML-Datei maßgeblich. Das PDF ist eine lesbare Kopie. Unser Tool kann die XML optional in ein PDF/A-3-Dokument einbetten, das ist aber kein Ersatz für die Einreichung der XML über den vorgesehenen Kanal.",
+      },
+      {
+        question: "Ersetzt das Tool eine Rechnungssoftware?",
+        answer:
+          "Nein. Es ist für die einzelne XRechnung zwischendurch gedacht. Fortlaufende Rechnungsnummern, Kundenverwaltung, Archivierung und Versand übernimmt es nicht. Vergeben Sie die Rechnungsnummern daher selbst fortlaufend und bewahren Sie die Dateien nach den geltenden Aufbewahrungsregeln auf.",
       },
       {
         question: "Werden meine Rechnungsdaten auf einen Server geladen?",

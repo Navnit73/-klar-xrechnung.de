@@ -20,26 +20,23 @@
 
 - **Status:** LAUNCH BLOCKER
 - **Where:** `src/lib/site.ts` (`SITE.operator` defaults), `src/app/impressum/page.tsx`,
-  `src/app/datenschutz/page.tsx`, `src/app/nutzungsbedingungen/page.tsx`, `.env.example`
-- **What:** `NEXT_PUBLIC_OPERATOR_*` defaults contain bracketed placeholders
-  (`[Vor- und Nachname bzw. Firma ergänzen]`, `[Straße und Hausnummer ergänzen]`, `[PLZ]`,
-  `[Ort]`). The Impressum visibly shows them. The browser/VIES/legal references in the privacy
+  `src/app/datenschutz/page.tsx`, `src/app/nutzungsbedingungen/page.tsx`, `src/utils/site-config.ts`
+- **What:** Real operator data is now hardcoded in `src/utils/site-config.ts` (no env vars). The browser/VIES/legal references in the privacy
   policy must be reviewed for the actual deployment.
 - **Why it matters:** German Impressum/DDG and privacy obligations require real, complete
   operator/contact information; placeholder legal pages must not be published.
 - **Resolution:** Owner supplies real name/address/phone/VAT (if applicable), contact email
-  and domain; set `.env.local`; rebuild; have a human review the legal pages.
-- **Not a code defect by itself:** the env-based configuration is intentional, but the
-  site is **not launch-ready** until it is filled.
+  and domain in `src/utils/site-config.ts`; rebuild; have a human review the legal pages.
+- **Remaining:** human legal review of the pages before launch.
 
 ### BLK-02 — Demo domain, contact email and brand are not confirmed as owned
 
 - **Status:** LAUNCH BLOCKER (owner decision)
-- **Where:** `src/lib/site.ts` defaults, `.env.example`, metadata/JSON-LD/sitemap/robots
+- **Where:** `src/utils/site-config.ts`, metadata/JSON-LD/sitemap/robots
 - **What:** Default URL `https://www.klar-rechnung.de`, email
   `kontakt@klar-rechnung.de` and brand "KlarRechnung" are project placeholders. Domain/DNS,
   email deliverability and trademark/name availability must be confirmed by the owner.
-- **Resolution:** Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_EMAIL`; rebuild; confirm
+- **Resolution:** Edit `SITE_URL` / `CONTACT_EMAIL` in `src/utils/site-config.ts`; rebuild; confirm
   brand/domain rights before marketing.
 
 ### BLK-03 — Legal review of privacy/terms against production deployment is outstanding

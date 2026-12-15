@@ -41,13 +41,12 @@ value submitted to the VIES proxy.
 
 ## 3. Environment and secret handling
 
-- Only `NEXT_PUBLIC_*` variables exist. They are embedded in the client build and are **not
-  secrets**. Operator name/address, contact email and site URL are meant to be public.
-- Never put a secret (API key, token, private key) in a `NEXT_PUBLIC_*` variable or in this
-  repository. The app currently requires no server secrets.
+- There are no environment variables. Site URL, contact email and operator data are hardcoded
+  in `src/utils/site-config.ts` and are public by design.
+- Never put a secret (API key, token, private key) in that file or anywhere in this repository.
+  The app currently requires no server secrets.
 - If a future feature needs server credentials, use non-public env variables and document the
   new data flow here and in the privacy policy.
-- `.env*` files are gitignored except `.env.example`. Do not commit `.env.local`.
 
 ## 4. Browser and HTTP security controls
 
@@ -180,7 +179,7 @@ Code: `src/app/api/ust-id/route.ts`.
       runs client-side.
 - [ ] Does it add HTML injection? Avoid `dangerouslySetInnerHTML` except trusted JSON-LD.
 - [ ] Does it add or change rate limiting/auth for a public API?
-- [ ] Does it expose secrets through `NEXT_PUBLIC_*`?
+- [ ] Does it expose secrets through `NEXT_PUBLIC_*` env vars or `src/utils/site-config.ts`?
 - [ ] Are dependencies current and reviewed?
 - [ ] Does legal/privacy copy still match the actual data flow?
 - [ ] Is the server route bound to fixed hosts and sanitized inputs?

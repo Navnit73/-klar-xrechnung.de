@@ -67,7 +67,7 @@ implemented; known limits are linked in the notes.
 | PF-08 | Responsive/mobile layout + accessibility baseline | Done | Manual 390 px sweep + axe clean baseline; no CI (Q-002) |
 | PF-09 | Unit tests for engine and registry | Done | 23 tests, 2 files; `npm run check` |
 | PF-10 | Example asset generation | Done | `npm run examples`; KoSIT/veraPDF/Mustang manual checks |
-| PF-11 | Environment/legal configuration plumbing | Partial | `.env.example` + `SITE` wiring; actual operator data missing (BLK-01/02) |
+| PF-11 | Environment/legal configuration plumbing | Partial | `src/utils/site-config.ts` → `SITE`; operator data set, legal review pending (BLK-01/02) |
 | PF-12 | Legal pages | Partial | Impressum/Datenschutz/Nutzungsbedingungen exist; human legal review outstanding (BLK-03) |
 | PF-13 | Docs for maintainers/AI agents | Done | AGENTS.md, CLAUDE.md, docs/ (this set) |
 | PF-14 | Browser QA scripts / automated e2e | Planned | Manual baseline done; scripts removed (Q-002) |

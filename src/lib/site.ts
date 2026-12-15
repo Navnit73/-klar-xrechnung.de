@@ -1,9 +1,9 @@
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.klar-rechnung.de";
+import { CONTACT_EMAIL, OPERATOR, SITE_URL } from "@/utils/site-config";
 
 export const SITE = {
   name: "KlarRechnung",
   shortName: "KlarRechnung",
-  url: rawUrl.replace(/\/+$/, ""),
+  url: SITE_URL,
   title: "KlarRechnung – E-Rechnung Tools für Deutschland",
   description:
     "Kostenlose Online-Tools für XRechnung, ZUGFeRD, Umsatzsteuer und Rechnungsprüfung. Direkt im Browser, ohne Anmeldung und ohne Upload Ihrer Rechnungsdaten.",
@@ -11,17 +11,8 @@ export const SITE = {
   language: "de-DE",
   lastUpdated: "Dezember 2026",
   copyrightYear: 2026,
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "kontakt@klar-rechnung.de",
-  operator: {
-    name: process.env.NEXT_PUBLIC_OPERATOR_NAME || "[Vor- und Nachname bzw. Firma ergänzen]",
-    street: process.env.NEXT_PUBLIC_OPERATOR_STREET || "[Straße und Hausnummer ergänzen]",
-    postalCode: process.env.NEXT_PUBLIC_OPERATOR_POSTAL_CODE || "[PLZ]",
-    city: process.env.NEXT_PUBLIC_OPERATOR_CITY || "[Ort]",
-    country: process.env.NEXT_PUBLIC_OPERATOR_COUNTRY || "Deutschland",
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "kontakt@klar-rechnung.de",
-    phone: process.env.NEXT_PUBLIC_OPERATOR_PHONE || "",
-    vatId: process.env.NEXT_PUBLIC_OPERATOR_VAT_ID || "",
-  },
+  contactEmail: CONTACT_EMAIL,
+  operator: OPERATOR,
   legalNotice:
     "KlarRechnung ist ein unabhängiges Tool-Angebot und keine Steuerberatung, Rechtsberatung oder Buchhaltungssoftware. Fristen und Pflichten können sich durch Gesetzesänderungen verschieben. Prüfen Sie den Einzelfall – bei Unsicherheit mit Ihrer Steuerberatung.",
 };

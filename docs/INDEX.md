@@ -63,7 +63,7 @@ These files override memory or assumptions:
 | PDF generation and embedding | `src/lib/pdf/invoice-pdf.ts` |
 | PDF attachment/text extraction | `src/lib/pdf/read.ts` |
 | Site identity, legal defaults, freshness date | `src/lib/site.ts` |
-| Environment contract | `.env.example` |
+| Site URL, contact, operator data | `src/utils/site-config.ts` |
 | Current known defects/limits | `docs/BUGS.md` |
 | Feature status | `docs/FEATURES.md` |
 

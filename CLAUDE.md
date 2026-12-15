@@ -52,7 +52,6 @@ The repository directory name may contain a space. Quote shell paths.
 
 ## Current launch blockers
 
-The `.env.example` values for site URL, contact email and legal operator details are
-placeholders/demo values. The Impressum still shows bracket placeholders until the owner
-configures real data. See [`docs/BUGS.md`](docs/BUGS.md) and
+Site URL, contact email and operator data are hardcoded in `src/utils/site-config.ts`
+(no env vars). Legal pages still need a human review before launch. See [`docs/BUGS.md`](docs/BUGS.md) and
 [`docs/OPERATIONS.md`](docs/OPERATIONS.md).

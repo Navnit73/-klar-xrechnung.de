@@ -34,11 +34,11 @@ Search Console/CrUX data, and no Lighthouse run (a lab performance score is stil
 1. **Impressum shows placeholders.** The built `/impressum` page contains `[Vor- und Nachname bzw. Firma ergänzen]`,
    `[Straße und Hausnummer ergänzen]`, `[PLZ]` and `[Ort]`. German law (§ 5 DDG) requires a valid
    Impressum, and for tax and invoice content (YMYL) it is the main trust signal for the operator.
-   Fix: set the `NEXT_PUBLIC_OPERATOR_*` variables in the production environment.
+   Fix: done — operator data is hardcoded in `src/utils/site-config.ts`.
 2. **Canonicals, sitemap and OG URLs fall back to `https://www.klar-rechnung.de`.** That domain is the
-   fallback in `src/lib/site.ts` when `NEXT_PUBLIC_SITE_URL` is unset. If the site launches on any other host,
+   fallback in `src/lib/site.ts` (now `SITE_URL` in `src/utils/site-config.ts`). If the site launches on any other host,
    every canonical URL points to a foreign domain and the pages will not be indexed.
-   Fix: set `NEXT_PUBLIC_SITE_URL` to the real host, and redirect the non-`www` host (or the reverse) with a 301.
+   Fix: set `SITE_URL` in `src/utils/site-config.ts` to the real host, and redirect the non-`www` host (or the reverse) with a 301.
 
 ### High
 
@@ -77,7 +77,7 @@ Search Console/CrUX data, and no Lighthouse run (a lab performance score is stil
 
 | When | Do |
 |---|---|
-| Before launch | #1 operator data in env, #2 `NEXT_PUBLIC_SITE_URL` + www redirect; submit sitemap in Google Search Console and Bing Webmaster Tools |
+| Before launch | #2 www redirect; submit sitemap in Google Search Console and Bing Webmaster Tools |
 | Week 1–2 | #3 Über-uns page + official source links, #6 shorten titles |
 | Month 1 | #4 guide section, #5 per-tool dates, #7 per-tool OG images |
 | After launch | #8 PageSpeed/CrUX check, then monitor Search Console coverage and queries |
@@ -86,7 +86,8 @@ Search Console/CrUX data, and no Lighthouse run (a lab performance score is stil
 
 | # | Status |
 |---|---|
-| 1, 2 | Open — set the `NEXT_PUBLIC_*` operator and site URL values in production |
+| 1 | Done — operator data in `src/utils/site-config.ts` |
+| 2 | Open — confirm `SITE_URL` host and add the www redirect |
 | 3 | Fixed — `/ueber-uns`; every tool and guide shows "Quellen & Rechtsgrundlagen" from `src/lib/sources.ts` (URLs checked to load); `citation` in JSON-LD. No named author yet: add one when a reviewer exists |
 | 4 | Fixed — `/ratgeber` with 6 guides (Article schema), linked from the footer, `/ueber-uns` and the matching tool pages |
 | 5 | Fixed — `updated` per tool/guide drives "Stand", `dateModified` and sitemap `lastmod` |

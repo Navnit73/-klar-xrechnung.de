@@ -203,7 +203,7 @@ metadata; they are not `ToolPage` instances.
 - Each tool needs a unique slug, H1 and title/description.
 - `pageMetadata()` builds canonical, OpenGraph (locale `de_DE`), Twitter card and the shared
   `/og-image.png`.
-- The metadata base comes from `NEXT_PUBLIC_SITE_URL` and is embedded at build time. Rebuild
+- The metadata base comes from `SITE_URL` in `src/utils/site-config.ts`. Rebuild
   after changing it.
 - Sitemap and robots use the same `SITE.url`.
 

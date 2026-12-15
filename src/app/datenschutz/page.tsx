@@ -32,6 +32,8 @@ export default function DatenschutzPage() {
             <br />
             {op.postalCode} {op.city}
             <br />
+            {op.country}
+            <br />
             E-Mail: <a href={`mailto:${contact}`}>{contact}</a>
           </p>
 

@@ -1,0 +1,44 @@
+{
+  "name": "klar-rechnung",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "postinstall": "node scripts/prepare-assets.mjs",
+    "examples": "tsx scripts/generate-examples.ts",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "generate:og": "python3 scripts/generate-og.py"
+  },
+  "dependencies": {
+    "@cantoo/fontkit": "^2.0.12",
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@expo-google-fonts/inter": "^0.4.3",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "fast-xml-parser": "^5.12.1",
+    "lucide-react": "^1.91.0",
+    "next": "16.5.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^4.0.18"
+  },
+  "description": "KlarRechnung – 30 kostenlose E-Rechnung-Tools für Deutschland (XRechnung, ZUGFeRD, Umsatzsteuer, Compliance).",
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

@@ -94,6 +94,10 @@ The repo is also set up for [vinext](https://developers.cloudflare.com/workers/f
 - Commands: `npm run dev:vinext`, `npm run build:vinext`, `npm run start:vinext` (local
   workerd preview), `npm run deploy:vinext` (needs `npx wrangler login` once). Deploys to
   `klar-xrechnung-de.<subdomain>.workers.dev`; attach a custom domain in the Cloudflare dashboard.
+- Canonical host: `src/proxy.ts` 301-redirects `http://` and the apex domain to `SITE_URL`
+  (`https://www.…`), keeping path and query. For it to run, attach **both** `klar-rechnung.de`
+  and `www.klar-rechnung.de` as Custom Domains of the Worker. Other hosts (localhost,
+  `*.workers.dev`) are not redirected.
 - Cloudflare dashboard (Workers Builds): leave the build command empty and set the deploy
   command to `npm run deploy:vinext`. The default `npx wrangler deploy` finds no wrangler
   config, auto-migrates to OpenNext and fails with a `WORKER_SELF_REFERENCE` binding error.

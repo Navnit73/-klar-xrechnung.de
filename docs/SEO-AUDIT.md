@@ -77,7 +77,7 @@ Search Console/CrUX data, and no Lighthouse run (a lab performance score is stil
 
 | When | Do |
 |---|---|
-| Before launch | #2 www redirect; submit sitemap in Google Search Console and Bing Webmaster Tools |
+| Before launch | attach the apex domain to the Worker (see #2); submit sitemap in Google Search Console and Bing Webmaster Tools |
 | Week 1–2 | #3 Über-uns page + official source links, #6 shorten titles |
 | Month 1 | #4 guide section, #5 per-tool dates, #7 per-tool OG images |
 | After launch | #8 PageSpeed/CrUX check, then monitor Search Console coverage and queries |
@@ -87,7 +87,7 @@ Search Console/CrUX data, and no Lighthouse run (a lab performance score is stil
 | # | Status |
 |---|---|
 | 1 | Done — operator data in `src/utils/site-config.ts` |
-| 2 | Open — confirm `SITE_URL` host and add the www redirect |
+| 2 | Fixed — `src/proxy.ts` 301-redirects `http://` and the apex host to `SITE_URL`; both hosts must be attached to the Worker |
 | 3 | Fixed — `/ueber-uns`; every tool and guide shows "Quellen & Rechtsgrundlagen" from `src/lib/sources.ts` (URLs checked to load); `citation` in JSON-LD. No named author yet: add one when a reviewer exists |
 | 4 | Fixed — `/ratgeber` with 6 guides (Article schema), linked from the footer, `/ueber-uns` and the matching tool pages |
 | 5 | Fixed — `updated` per tool/guide drives "Stand", `dateModified` and sitemap `lastmod` |

@@ -55,12 +55,12 @@ Configured in `next.config.ts`:
 - `poweredByHeader: false`
 - Content-Security-Policy:
   - `default-src 'self'`
-  - `script-src 'self' 'unsafe-inline'` (`'unsafe-eval'` additionally only when
+  - `script-src 'self' 'unsafe-inline' https://*.clarity.ms` (`'unsafe-eval'` additionally only when
     `NODE_ENV !== "production"`)
   - `style-src 'self' 'unsafe-inline'`
-  - `img-src 'self' data: blob:`
+  - `img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com`
   - `font-src 'self' data:`
-  - `connect-src 'self'`
+  - `connect-src 'self' https://*.clarity.ms https://c.bing.com` (Microsoft Clarity, loaded in `src/app/layout.tsx`)
   - `worker-src 'self' blob:`
   - `frame-src 'self' blob:`
   - `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`,
